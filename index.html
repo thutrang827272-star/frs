@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRS Calculator</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f0f2f5; }
+  .card { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  input, select, button { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; }
+  button { background: #007bff; color: white; border: none; font-weight: bold; }
+  #result { font-size: 1.5em; color: #28a745; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>🫀 Framingham 风险计算器</h2>
+  <label>年龄</label><input type="number" id="age" value="55">
+  <label>性别</label><select id="sex"><option value="male">男</option><option value="female">女</option></select>
+  <label>总胆固醇 (mg/dL)</label><input type="number" id="tc" value="180">
+  <label>HDL (mg/dL)</label><input type="number" id="hdl" value="50">
+  <label>收缩压 (mmHg)</label><input type="number" id="sbp" value="120">
+  
+  <button onclick="calculate()">开始计算</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  // 简化的逻辑回归计算逻辑
+  let age = parseFloat(document.getElementById('age').value);
+  let tc = parseFloat(document.getElementById('tc').value);
+  let hdl = parseFloat(document.getElementById('hdl').value);
+  
+  // 这里填入具体的 FRS 公式
+  let risk = (age * 0.2 + tc * 0.05 - hdl * 0.1); 
+  
+  document.getElementById('result').innerText = "预测风险: " + risk.toFixed(1) + "%";
+}
+</script>
+</body>
+</html>
